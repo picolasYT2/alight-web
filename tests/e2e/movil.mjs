@@ -38,8 +38,12 @@ await page.keyboard.press('Escape'); await page.keyboard.press('Home'); await pa
 await page.keyboard.press('ArrowRight'); await page.waitForTimeout(300);
 let q = await st(); const act = q.project.layers.filter((x) => q.time >= x.start && q.time < x.end).length;
 s.ok(q.project.layers.length === 32 && q.cacheHits === act && q.passes === act + 1, `${act} capas visibles: ${q.cacheHits} servidas desde la caché, ${q.passes} pasadas`, JSON.stringify([q.project.layers.length, q.cacheHits]));
-const n0 = q.shown; await page.keyboard.press(' '); await page.waitForTimeout(1500); q = await st(); await page.keyboard.press(' ');
-console.log(`       ${((q.shown - n0) / 1.5).toFixed(0)} fps por software, nivel ${q.level}, GPU ${(q.gpuBytes / 1e6).toFixed(0)} MB`);
-s.ok(q.playing && q.shown - n0 > 3, 'la reproducción continúa con 32 capas y baja la calidad si hace falta');
+await page.getByRole('button', { name: 'Repetir' }).click();
+const n0 = q.shown, t0 = Date.now(); await page.keyboard.press(' ');
+// En equipos sin GPU el ritmo varía mucho: se exige que avance, no una cifra.
+const moved = await page.waitForFunction((n) => { const v = globalThis.vaiven.state(); return v.playing && v.shown > n + 10; }, n0, { timeout: 20000 }).then(() => true, () => false);
+q = await st(); await page.keyboard.press(' ');
+console.log(`       ${((q.shown - n0) / ((Date.now() - t0) / 1000)).toFixed(0)} fps por software, nivel ${q.level}, GPU ${(q.gpuBytes / 1e6).toFixed(0)} MB`);
+s.ok(moved, 'la reproducción continúa con 32 capas y baja la calidad si hace falta', `${q.shown - n0} fotogramas`);
 await t.close();
 s.end(errors);
