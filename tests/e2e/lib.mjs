@@ -22,8 +22,9 @@ export function serve() {
   });
 }
 export async function launch({ mobile = false, gl = false } = {}) {
-  const srv = await serve();
-  const browser = await pw.chromium.launch({ args: ['--enable-unsafe-webgpu', '--enable-unsafe-swiftshader', '--use-webgpu-adapter=swiftshader', '--use-vulkan=swiftshader', '--enable-features=Vulkan,DefaultANGLEVulkan,VulkanFromANGLE', '--use-angle=swiftshader', '--autoplay-policy=no-user-gesture-required'] });
+  // VAIVEN_URL permite probar un despliegue en lugar de dist/.
+  const srv = process.env.VAIVEN_URL ? { url: process.env.VAIVEN_URL, close() {} } : await serve();
+  const browser = await pw.chromium.launch({ ...(process.env.VAIVEN_URL && process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {}), args: ['--enable-unsafe-webgpu', '--enable-unsafe-swiftshader', '--use-webgpu-adapter=swiftshader', '--use-vulkan=swiftshader', '--enable-features=Vulkan,DefaultANGLEVulkan,VulkanFromANGLE', '--use-angle=swiftshader', '--autoplay-policy=no-user-gesture-required'] });
   const ctx = await browser.newContext(mobile
     ? { viewport: { width: 390, height: 800 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, locale: 'es' }
     : { viewport: { width: 1360, height: 820 }, locale: 'es', acceptDownloads: true });
