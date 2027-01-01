@@ -93,7 +93,7 @@ body.editing .home, body:not(.editing) .editor { display: none; }
 .play .ico, .play svg { width: 27px; height: 27px; }
 .actions { display: flex; gap: 2px; overflow-x: auto; padding: 2px 8px 5px; background: var(--s1); scrollbar-width: none; }
 .actions::-webkit-scrollbar { display: none; }
-.actions.off { display: none; }
+.actions.off { opacity: .35; pointer-events: none; }
 .act { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 8px; color: var(--mid); font-size: 12px; white-space: nowrap; }
 .act:hover { background: var(--s2); color: var(--tx); }
 .act .ico { width: 17px; height: 17px; }

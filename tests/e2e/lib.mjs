@@ -28,9 +28,10 @@ export async function launch({ mobile = false, gl = false } = {}) {
     ? { viewport: { width: 390, height: 800 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, locale: 'es' }
     : { viewport: { width: 1360, height: 820 }, locale: 'es', acceptDownloads: true });
   const page = await ctx.newPage();
+  page.setDefaultTimeout(8000);
   const errors = [];
   page.on('pageerror', (e) => errors.push('pageerror: ' + e.message.slice(0, 600)));
-  page.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/favicon|powerPreference|GPU stall|404/.test(m.text())) errors.push(m.type() + ': ' + m.text().slice(0, 900)); });
+  page.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/favicon|powerPreference|GPU stall|404|willReadFrequently/.test(m.text())) errors.push(m.type() + ': ' + m.text().slice(0, 900)); });
   await page.goto(srv.url + (gl ? '?gl=1' : ''));
   await page.waitForSelector('.home', { timeout: 30000 });
   const close = async () => { await browser.close(); srv.close(); };

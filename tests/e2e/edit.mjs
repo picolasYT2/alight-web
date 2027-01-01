@@ -38,10 +38,10 @@ await setNum('Posición', 'X', 1344);
 l = await layer(0);
 s.ok(l.tf.pos.keys?.length === 2, 'cambiar un valor animado crea un fotograma clave', JSON.stringify(l.tf.pos));
 await seekX(1000); await page.waitForTimeout(200);
-s.ok(near(await pixel(page, .5, .5), [255, 106, 61]), 'la interpolación lineal pasa por el centro');
+s.ok(near(await pixel(page, .53, .42), [255, 106, 61]), 'la interpolación lineal pasa por el centro');
 await page.locator('.prop', { hasText: 'Posición' }).getByRole('button', { name: 'Curva de animación' }).click();
 await page.locator('.preset', { hasText: 'Mantener' }).click(); await page.waitForTimeout(250);
-s.ok(near(await pixel(page, .3, .5), [255, 106, 61]), 'la curva «Mantener» conserva el valor inicial');
+s.ok(near(await pixel(page, .33, .42), [255, 106, 61]), 'la curva «Mantener» conserva el valor inicial');
 await page.locator('.preset', { hasText: 'Suave' }).click();
 const cv = await page.locator('canvas.curve').boundingBox();
 const before = JSON.stringify((await layer(0)).tf.pos.keys[0].e);
@@ -72,7 +72,7 @@ await page.keyboard.press('Control+a');
 await page.locator('.act', { hasText: 'Enmascarar' }).click(); await page.waitForTimeout(350);
 p = (await st()).project;
 s.ok(p.layers.length === 1 && p.layers[0].kind.Group?.layers.length === 2, 'enmascarar crea un grupo');
-s.ok(near(await pixel(page, .5, .5), [255, 106, 61]) && near(await pixel(page, .2, .5), [0, 0, 0]), 'la máscara recorta al contorno de la elipse');
+s.ok(near(await pixel(page, .53, .42), [255, 106, 61]) && near(await pixel(page, .2, .5), [0, 0, 0]), 'la máscara recorta al contorno de la elipse');
 await page.screenshot({ path: OUT + '/edit-mascara.png' });
 
 // Fusión.

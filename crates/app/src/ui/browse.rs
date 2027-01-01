@@ -237,10 +237,15 @@ async fn fill_thumbs(list: Vec<(&'static FxDef, El)>) {
         let px = match have {
             Some(p) => p,
             None => {
-                let Some(mut g) = app(|a| if a.playing { None } else { a.gfx.take() }) else {
-                    sleep(60).await;
-                    continue;
-                };
+                // El motor puede estar ocupado con otra miniatura o reproduciendo.
+                let mut got = None;
+                while got.is_none() && cv.0.is_connected() {
+                    got = app(|a| if a.playing { None } else { a.gfx.take() });
+                    if got.is_none() {
+                        sleep(30).await;
+                    }
+                }
+                let Some(mut g) = got else { return };
                 let p = sample(d);
                 let s = Scene { layers: &p.layers, w: p.w, h: p.h };
                 // Motor aparte en caché: los ids de muestra no deben mezclarse con el proyecto.

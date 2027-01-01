@@ -42,6 +42,7 @@ fn take(k: i32, p: vec2f) -> vec4f {
   // Cuatro tomas: reduce el aliasing al minificar;
   // solo actúa cuando hay más texeles que píxeles.
   let k2 = clamp(g / U.rect.zw * vec2f(textureDimensions(tex)) - 1.0, vec2f(0.0), vec2f(1.0));
+  if (k2.x + k2.y <= 0.0) { return textureSampleLevel(tex, lin, clamp(t, ht, 1.0 - ht), 0.0) * cov; }
   let w = g / U.rect.zw * 0.25 * k2;
   let s = textureSampleLevel(tex, lin, clamp(t + vec2f(w.x, w.y), ht, 1.0 - ht), 0.0)
         + textureSampleLevel(tex, lin, clamp(t + vec2f(-w.x, w.y), ht, 1.0 - ht), 0.0)

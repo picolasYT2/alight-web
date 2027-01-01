@@ -232,8 +232,16 @@ impl App {
     pub fn commit(&mut self) {
         if let Some(b) = self.base.take() {
             if *b != *self.doc {
+                // Solo se reconstruye el panel si aparecen o desaparecen tramos animados:
+                // hacerlo siempre anularía el clic que provocó la confirmación.
+                let spans = |p: &Project| {
+                    let mut n = 0;
+                    edit::walk(&p.layers, &mut |l| l.each_prop(&mut |_, q| n += (q.keys.len() > 1) as usize));
+                    n
+                };
+                let changed = spans(&b) != spans(&self.doc);
                 self.hist.push(b);
-                self.touched(false);
+                self.touched(changed);
             }
         }
     }
@@ -294,7 +302,6 @@ impl App {
                 q.toggle_key(t);
             }
         });
-        self.focus = Some(path.into());
     }
     pub fn select(&mut self, id: Option<Id>, add: bool) {
         match id {
@@ -478,7 +485,7 @@ impl App {
         let target = self.doc.frame().max(16.7);
         self.fps_real = self.fps_real * 0.9 + 1000. / dt.max(1.) * 0.1;
         // Promedio con histéresis: baja rápido y sube con cautela.
-        self.slow = self.slow * 0.9 + (if dt > target * 1.45 { 1. } else if dt < target * 1.1 { -0.25 } else { 0. });
+        self.slow = self.slow * 0.9 + (if dt > target * 1.45 { (dt / target).min(6.) - 0.45 } else if dt < target * 1.1 { -0.25 } else { 0. });
         if self.slow > 3. && self.level + 1 < LEVELS.len() {
             self.level += 1;
             self.slow = 0.;

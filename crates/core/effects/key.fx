@@ -96,7 +96,7 @@ fn fx(p: vec2f) -> vec4f {
 @end
 
 @effect alpha_op "Canal alfa" key
-@param op enum "Operación" 0 Invertir|Desde luminancia|Opaco|Umbral
+@param op enum "Operación" 1 Invertir|Desde luminancia|Opaco|Umbral
 @param thr float "Umbral" 50 0 100
 @param col color "Color de relleno" #ffffff
 @pass

@@ -503,6 +503,18 @@ pub fn upload(gpu: &Gpu, src: wgpu::ExternalImageSource, w: u32, h: u32, reuse: 
         }
         return t;
     }
+    // WebGL ignora el alfa premultiplicado en los mapas de bits: se dibujan
+    // antes en un lienzo, donde sí se respeta.
+    let src = match src {
+        wgpu::ExternalImageSource::ImageBitmap(_) | wgpu::ExternalImageSource::VideoFrame(_) => {
+            let Ok(c) = OffscreenCanvas::new(t.w, t.h) else { return t };
+            if let Ok(Some(x)) = c.get_context("2d") {
+                crate::media::call_draw(&x, &raw, t.w as f64, t.h as f64);
+            }
+            wgpu::ExternalImageSource::OffscreenCanvas(c)
+        }
+        s => s,
+    };
     // WebGL: wgpu aplaza la copia hasta el siguiente envío, cuando el lienzo
     // ya podría haber cambiado; los envíos vacíos la fuerzan aquí.
     gpu.queue.submit([]);

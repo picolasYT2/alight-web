@@ -1,0 +1,36 @@
+name: CI
+on:
+  push:
+  pull_request:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  nucleo:
+    name: Pruebas nativas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: cargo test -p vaiven-core -p vaiven-media -p vaiven-render
+  web:
+    name: Compilación y navegador
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: Swatinem/rust-cache@v2
+      - run: bash scripts/build.sh
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - run: tests/run.sh edit media export
+      - run: tests/run.sh edit:gl export:gl effects movil
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: capturas, path: tests/out/*.png, if-no-files-found: ignore }
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: dist }

@@ -301,7 +301,6 @@ struct Bank {
     images: HashMap<Id, (TexRef, f64, f64)>,
     slots: HashMap<Id, Slot>,
     ras: Rasterizer,
-    gl: bool,
     req: u32,
 }
 
@@ -349,16 +348,8 @@ impl Bank {
                         if let Some(f) = &d.cur {
                             let (w, h) = (f.display_width(), f.display_height());
                             let old = s.tex.take().map(|t| t.0);
-                            let tex = if self.gl {
-                                let g: WorkerGlobalScope = js_sys::global().unchecked_into();
-                                let b: ImageBitmap = wait(g.create_image_bitmap_with_video_frame(f).map_err(err)?).await?.unchecked_into();
-                                let t = upload(gpu, wgpu::ExternalImageSource::ImageBitmap(b.clone()), b.width(), b.height(), old);
-                                gpu.flush();
-                                b.close();
-                                t
-                            } else {
-                                upload(gpu, wgpu::ExternalImageSource::VideoFrame(f.unchecked_ref::<JsValue>().clone().unchecked_into()), w, h, old)
-                            };
+                            let v = f.unchecked_ref::<JsValue>().clone().unchecked_into();
+                            let tex = upload(gpu, wgpu::ExternalImageSource::VideoFrame(v), w, h, old);
                             let r = d.track.rotation;
                             let (w, h) = if r % 180 == 90 { (h, w) } else { (w, h) };
                             s.tex = Some((tex, w as f64, h as f64, r as f64));
@@ -519,7 +510,6 @@ async fn run(d: JsValue) -> Result<(), String> {
         images: HashMap::new(),
         slots: HashMap::new(),
         ras: Rasterizer::new()?,
-        gl: g.backend() != "WebGPU",
         req: 0,
     };
     for m in Array::from(&get(&d, "media")).iter() {
