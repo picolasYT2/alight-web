@@ -1,0 +1,43 @@
+[package]
+name = "vaiven-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+vaiven-core = { path = "../core" }
+vaiven-media = { path = "../media" }
+vaiven-render = { path = "../render" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+console_error_panic_hook = "0.1"
+
+[dependencies.web-sys]
+version = "0.3"
+features = [
+  "AddEventListenerOptions", "AlphaOption", "AnalyserNode", "AudioBuffer", "AudioBufferSourceNode", "AudioContext",
+  "AudioContextState", "AudioData", "BaseAudioContext", "AudioScheduledSourceNode", "ImageData", "Storage", "ServiceWorkerRegistration", "AudioDataInit", "AudioDestinationNode", "AudioEncoder", "AudioEncoderConfig",
+  "AudioEncoderInit", "AudioEncoderSupport", "AudioNode", "AudioParam", "AudioSampleFormat", "Blob",
+  "BlobPropertyBag", "CanvasGradient", "CanvasRenderingContext2d", "CanvasWindingRule", "Clipboard", "CodecState",
+  "CssStyleDeclaration", "DataTransfer", "DedicatedWorkerGlobalScope", "Document", "DomRect", "DomTokenList",
+  "DragEvent", "Element", "EncodedAudioChunk", "EncodedAudioChunkMetadata", "EncodedVideoChunk", "EncodedVideoChunkInit",
+  "EncodedVideoChunkMetadata", "EncodedVideoChunkType", "ErrorEvent", "Event", "EventTarget", "File",
+  "FileList", "FontFace", "FontFaceDescriptors", "FontFaceSet", "GainNode", "HardwareAcceleration",
+  "HtmlAnchorElement", "HtmlCanvasElement", "HtmlCollection", "HtmlElement", "HtmlImageElement", "HtmlInputElement",
+  "HtmlMediaElement", "HtmlSelectElement", "HtmlTextAreaElement", "HtmlVideoElement", "IdbDatabase", "IdbFactory",
+  "IdbObjectStore", "IdbOpenDbRequest", "IdbRequest", "IdbTransaction", "IdbTransactionMode", "ImageBitmap",
+  "ImageBitmapOptions", "ImageBitmapRenderingContext", "KeyboardEvent", "LatencyMode", "Location", "MediaError",
+  "MessageEvent", "MouseEvent", "Navigator", "Node", "NodeList", "OfflineAudioContext",
+  "OffscreenCanvas", "OffscreenCanvasRenderingContext2d", "Path2d", "Performance", "PointerEvent", "PremultiplyAlpha",
+  "ServiceWorkerContainer", "StereoPannerNode", "StorageManager", "TextMetrics", "Touch", "TouchEvent",
+  "TouchList", "Url", "VideoDecoder", "VideoDecoderConfig", "VideoDecoderInit", "VideoDecoderSupport",
+  "VideoEncoder", "VideoEncoderConfig", "VideoEncoderEncodeOptions", "VideoEncoderInit", "VideoEncoderSupport", "VideoFrame",
+  "VideoFrameInit", "WheelEvent", "Window", "Worker", "WorkerGlobalScope", "WorkerNavigator",
+  "WorkerOptions", "WorkerType",
+]

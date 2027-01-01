@@ -1,0 +1,23 @@
+Tipografías incluidas en Vaivén
+Todas se distribuyen sin cambios desde los paquetes @fontsource (subconjunto latino).
+
+- archivo: OFL-1.1 — Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+- caveat: OFL-1.1 — Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+- inter: OFL-1.1 — Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+- jetbrains-mono: OFL-1.1 — Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+- montserrat: OFL-1.1 — Copyright 2024 The Montserrat.Git Project Authors (https://github.com/JulietaUla/Montserrat.git)
+- orbitron: OFL-1.1 — Copyright 2018 The Orbitron Project Authors (https://github.com/theleagueof/orbitron), with Reserved Font Name: "Orbitron"
+- oswald: OFL-1.1 — Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)
+- playfair-display: OFL-1.1 — Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display), with Reserved Font Name "Playfair Display"
+- space-grotesk: OFL-1.1 — Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
+- anton: OFL-1.1 — Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
+- bangers: OFL-1.1 — Copyright 2010 The Bangers Project Authors (https://github.com/googlefonts/bangers)
+- bebas-neue: OFL-1.1 — Copyright © 2010 by Dharma Type.
+- dm-serif-display: OFL-1.1 — Copyright 2014-2018 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries. Copyright 2019 Google LLC.
+- lobster: OFL-1.1 — Copyright 2010 The Lobster Project Authors (https://github.com/impallari/The-Lobster-Font), with Reserved Font Name "Lobster".
+- pacifico: OFL-1.1 — Copyright 2018 The Pacifico Project Authors (https://github.com/googlefonts/Pacifico)
+- permanent-marker: Apache-2.0 — 
+- poppins: OFL-1.1 — Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+- press-start-2p: OFL-1.1 — Copyright 2012 The Press Start 2P Project Authors (cody@zone38.net), with Reserved Font Name "Press Start 2P".
+- righteous: OFL-1.1 — Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI)
+- shrikhand: OFL-1.1 — Copyright (c) 2015 Jonny Pinhorn (jonpinhorn.typedesign@gmail.com)
