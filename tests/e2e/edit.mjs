@@ -42,7 +42,7 @@ s.ok(near(await pixel(page, .53, .42), [255, 106, 61]), 'la interpolación linea
 await page.locator('.prop', { hasText: 'Posición' }).getByRole('button', { name: 'Curva de animación' }).click();
 await page.locator('.preset', { hasText: 'Mantener' }).click(); await page.waitForTimeout(250);
 s.ok(near(await pixel(page, .33, .42), [255, 106, 61]), 'la curva «Mantener» conserva el valor inicial');
-await page.locator('.preset', { hasText: 'Suave' }).click();
+await page.locator('.preset', { hasText: 'Suave' }).click(); await page.waitForTimeout(250);
 const cv = await page.locator('canvas.curve').boundingBox();
 const before = JSON.stringify((await layer(0)).tf.pos.keys[0].e);
 await drag([cv.x + cv.width * .44, cv.y + cv.height * .7], [cv.x + cv.width * .8, cv.y + cv.height * .7]);
